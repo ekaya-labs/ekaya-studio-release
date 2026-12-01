@@ -1,12 +1,12 @@
 # 앱별 샘플 파일
 
-DevVault 앱들이 다루는 **프로젝트 파일 샘플**입니다. 설치 후 바로 열어보면서
+Ekaya Studio 앱들이 다루는 **프로젝트 파일 샘플**입니다. 설치 후 바로 열어보면서
 기능을 확인해 볼 수 있도록 실제 동작하는 파일을 그대로 올려둡니다.
 
 | 앱 | 확장자 | 샘플 | 들어 있는 제품 |
 |---|---|---|---|
-| [WBS](wbs/) | `.wbs.json` | 2개 | DevVault |
-| [Data Modeler](data-modeler/) | `.dmodel.json`, `.sql` | 7개 | DevVault, DevVault Modeler |
+| [WBS](wbs/) | `.wbs.json` | 2개 | Ekaya Studio |
+| [Data Modeler](data-modeler/) | `.dmodel.json`, `.sql` | 7개 | Ekaya Studio |
 
 ## 내려받는 법
 
