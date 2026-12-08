@@ -1,7 +1,7 @@
 # WBS 샘플
 
 작업분해구조(WBS) + 간트 타임라인 앱의 프로젝트 파일(`.wbs.json`) 샘플입니다.
-DevVault 통합 앱의 **WBS** 앱에서 엽니다.
+Ekaya Studio의 **WBS** 앱에서 엽니다.
 
 ## 샘플
 
@@ -15,7 +15,7 @@ DevVault 통합 앱의 **WBS** 앱에서 엽니다.
 ## 여는 법
 
 1. 파일명을 클릭 → 우측 상단 **Download raw file**
-2. DevVault에서 **WBS** 앱을 열고 `Ctrl+O` → 내려받은 파일 선택
+2. Ekaya Studio에서 **WBS** 앱을 열고 `Ctrl+O` → 내려받은 파일 선택
    (창에 끌어다 놓아도 됩니다)
 
 ## 열어본 뒤 해볼 것

@@ -1,7 +1,7 @@
 # Data Modeler 샘플
 
 데이터 모델링 앱의 프로젝트 파일(`.dmodel.json`) 샘플입니다.
-DevVault 통합 앱의 **Data Modeler** 앱, 또는 **DevVault Modeler** 단독 제품에서 엽니다.
+Ekaya Studio의 **Data Modeler** 앱에서 엽니다.
 
 한국식 데이터 표준화(단어 → 용어 → 도메인 → 엔티티 → DDL)를 따르므로,
 샘플에는 ERD뿐 아니라 **단어사전·도메인·용어사전이 함께** 들어 있습니다.
