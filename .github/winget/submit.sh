@@ -5,7 +5,9 @@
 # 입력(환경 변수)
 #   VERSION        낼 판(예: 0.26.0). 비우면 ekaya-studio-latest 포인터의 latest.json 판
 #   GH_TOKEN       이 레포 읽기 — 릴리스·에셋 조회
-#   WINGET_TOKEN   ekaya-labs classic PAT(public_repo) — fork에 커밋하고 winget-pkgs에 PR을 연다
+#   WINGET_TOKEN   ekaya-labs classic PAT(public_repo + workflow) — fork에 커밋하고 winget-pkgs에 PR을 연다.
+#                  workflow 범위가 없으면 upstream이 .github/workflows를 바꾼 뒤부터 fork에 브랜치를 만들 때 404가 나는 것으로 본다
+#                  (2026-11-24 upstream 변경 뒤 v0.28.1·v0.28.2 실패에서 추정 — 「needs the "repo" scope」 안내는 gh가 붙이는 것이라 범위 이름이 틀리다)
 #   DRY_RUN        1이면 PR을 내지 않는다
 #   OUT_DIR        렌더한 매니페스트를 둘 곳(기본: 임시 폴더)
 #
@@ -23,6 +25,8 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 
 note() { echo "::notice::$*"; }
 fail() { echo "::error::$*"; exit 1; }
+# 어느 명령이 실패했는지 남긴다 — gh 오류만으로는 줄을 알 수 없었다(v0.28.1·v0.28.2).
+trap 'echo "::error::submit.sh ${LINENO}행에서 실패: ${BASH_COMMAND}"' ERR
 
 # ── 1. 판 ────────────────────────────────────────────────────────────────
 v="${VERSION:-}"
