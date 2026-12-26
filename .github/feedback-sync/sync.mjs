@@ -113,8 +113,10 @@ async function main() {
   const sa = JSON.parse(env('EKAYA_FEEDBACK_SHEETS_SA'))
   // 시크릿은 Actions가 가리지만, 파싱한 키 줄이 다시 찍혀도 가려지게 한 번 더 건다.
   for (const line of String(sa.private_key ?? '').split('\n')) if (line.length > 20) console.log(`::add-mask::${line}`)
-  const ghToken = env('GITHUB_TOKEN')
-  const [owner, repo] = env('GITHUB_REPOSITORY').split('/')
+  // Gitea Actions에서 돌 때(.gitea/workflows/feedback-sync.yml)는 GITHUB_TOKEN·GITHUB_REPOSITORY가 Gitea 쪽 값이라
+  // 쓸 GitHub 토큰과 대상 레포를 따로 받는다. GitHub Actions에서는 둘 다 비어 예전처럼 동작한다.
+  const ghToken = process.env.EKAYA_FEEDBACK_GH_TOKEN || env('GITHUB_TOKEN')
+  const [owner, repo] = (process.env.EKAYA_FEEDBACK_TARGET_REPO || env('GITHUB_REPOSITORY')).split('/')
   const tab = process.env.EKAYA_FEEDBACK_SHEET_TAB || '설문지 응답 1'
 
   const values = await readSheet(await sheetsToken(sa), env('EKAYA_FEEDBACK_SHEET_ID'), tab)
