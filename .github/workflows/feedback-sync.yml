@@ -7,8 +7,7 @@ name: feedback-sync
 # 로그는 public이다: 행 내용·제목·오류 본문은 찍지 않는다(sync.mjs).
 
 on:
-  schedule:
-    - cron: '17 * * * *' # 정각 혼잡을 피해 17분. 시각은 UTC, 지연·누락 가능
+  # 예약 실행은 Gitea가 한다(.gitea/workflows/feedback-sync.yml). 여기는 시크릿이 없어 예약이 매번 실패했다 — 수동 실행만 남긴다.
   workflow_dispatch:
 
 permissions:
