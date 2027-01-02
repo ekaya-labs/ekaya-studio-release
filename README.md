@@ -27,8 +27,7 @@ macOS 설치본은 지금 내지 않습니다.
 winget install EkayaLabs.EkayaStudio
 ```
 
-묶음 설치본(`…_x64-all-setup.exe`)을 설치합니다. **winget 첫 등록이 심사 중이라 아직 동작하지 않습니다**
-([winget-pkgs#486354](https://github.com/microsoft/winget-pkgs/pull/486354)).
+묶음 설치본(`…_x64-all-setup.exe`)을 설치합니다. 새 판은 winget 쪽 검토를 거치느라 여기 Releases보다 조금 늦게 올라갈 수 있습니다.
 새 판을 게시하면 [`winget-submit.yml`](.github/workflows/winget-submit.yml)이 포인터 승격 뒤 winget-pkgs에 PR을 냅니다(병합은 winget 검토자).
 
 ## 자동 업데이트
